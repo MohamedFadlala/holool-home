@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Welcome to the Holool ERP walkthrough.
+
+00:00:08.000 --> 00:00:12.000
+This is the sign-in screen on first launch.
+
+00:00:12.000 --> 00:00:20.000
+Sign in using the administrator account.
+
+00:00:20.000 --> 00:00:25.000
+Start setting up the business.
+
+00:00:25.000 --> 00:00:29.000
+Choose the owner and business type.
+
+00:00:29.000 --> 00:00:37.000
+Set a new password for the owner.
+
+00:00:39.000 --> 00:00:46.000
+Choose goods, services or both.
+
+00:00:46.000 --> 00:00:53.000
+Here we select goods and save.
+
+00:00:53.000 --> 00:00:59.000
+Before adding stock, open Settings.
+
+00:00:59.000 --> 00:01:03.000
+Select currencies and exchange rates.
+
+00:01:03.000 --> 00:01:10.000
+Choose a currency for inventory valuation.
+
+00:01:10.000 --> 00:01:16.000
+Options include UAE dirhams and US dollars.
+
+00:01:16.000 --> 00:01:23.000
+Select USD for stock and set the sales currency.
+
+00:01:23.000 --> 00:01:28.000
+Use Sudanese pounds as the default for sales.
+
+00:01:28.000 --> 00:01:36.000
+Enter rates against the inventory currency.
+
+00:01:38.000 --> 00:01:46.000
+Here is a sample rate for the Sudanese pound.
+
+00:01:47.000 --> 00:01:55.000
+Enter the dirham exchange rate too.
+
+00:02:00.000 --> 00:02:06.000
+Save currencies and exchange rates.
+
+00:02:06.000 --> 00:02:14.000
+In this example stock is valued in US dollars.
+
+00:02:19.000 --> 00:02:27.000
+Add products before entering opening balances.
+
+00:02:28.000 --> 00:02:36.000
+Enter the product name and details.
+
+00:02:43.000 --> 00:02:49.000
+Choose a fixed price or a profit margin.
+
+00:02:49.000 --> 00:02:57.000
+Set a sample margin of 20% and add the product.
+
+00:02:57.000 --> 00:03:03.000
+The product now appears in the system.
+
+00:03:03.000 --> 00:03:11.000
+Repeat for the remaining products.
+
+00:03:15.000 --> 00:03:23.000
+Now enter the opening inventory.
+
+00:03:23.000 --> 00:03:31.000
+Select the product and enter the quantity on hand.
+
+00:03:31.000 --> 00:03:39.000
+Enter unit cost in the inventory currency.
+
+00:03:40.000 --> 00:03:48.000
+Set availability for sale and a batch number if applicable.
+
+00:03:50.000 --> 00:03:58.000
+Enter an expiry date and add another row if needed.
+
+00:03:59.000 --> 00:04:07.000
+You can record several batches of one product.
+
+00:04:08.000 --> 00:04:16.000
+Give each expiry date a separate row.
+
+00:04:20.000 --> 00:04:28.000
+Check the batch entries before posting.
+
+00:04:40.000 --> 00:04:48.000
+Review quantities and total inventory cost.
+
+00:04:50.000 --> 00:04:56.000
+Post the opening inventory.
+
+00:04:56.000 --> 00:05:04.000
+The stock is now available to sell.
+
+00:05:04.000 --> 00:05:12.000
+Open Sales and select a product.
+
+00:05:12.000 --> 00:05:19.000
+Search by barcode or scan it.
+
+00:05:19.000 --> 00:05:27.000
+Switch the sale from Sudanese pounds to dollars.
+
+00:05:27.000 --> 00:05:35.000
+The price includes the margin on top of cost.
+
+00:05:38.000 --> 00:05:44.000
+Open the invoice details to review tax.
+
+00:05:44.000 --> 00:05:52.000
+You can edit the sample percentage.
+
+00:05:54.000 --> 00:06:02.000
+Check the tax settings before applying them.
+
+00:06:03.000 --> 00:06:11.000
+Switch currency to review the converted total.
+
+00:06:12.000 --> 00:06:19.000
+Check the exchange rate used for this transaction.
+
+00:06:19.000 --> 00:06:25.000
+Adjust the rate before completing the sale.
+
+00:06:25.000 --> 00:06:33.000
+Review receipt printing options in Settings.

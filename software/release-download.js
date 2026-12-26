@@ -14,7 +14,7 @@
       event.preventDefault();
       if (button.getAttribute('aria-busy') === 'true') return;
       button.setAttribute('aria-busy', 'true');
-      status.textContent = 'جارٍ البحث عن أحدث إصدار…';
+      status.textContent = document.documentElement.lang === 'en' ? 'Finding the latest installer…' : 'جارٍ البحث عن أحدث إصدار…';
       var controller = new AbortController();
       var timeout = setTimeout(function () { controller.abort(); }, 15000);
       try {
@@ -33,10 +33,10 @@
         if (url.origin !== 'https://github.com' || !url.pathname.startsWith('/MohamedFadlala/' + repo + '/releases/download/') || !url.pathname.toLowerCase().endsWith('.exe')) {
           throw new Error('Invalid installer URL');
         }
-        status.textContent = 'جارٍ تنزيل الإصدار ' + release.tag_name + '. إذا لم يبدأ التنزيل، حاول مجدداً أو افتح أحدث إصدار على GitHub.';
+        status.textContent = document.documentElement.lang === 'en' ? 'Downloading ' + release.tag_name + '…' : 'جارٍ تنزيل الإصدار ' + release.tag_name + '. إذا لم يبدأ التنزيل، حاول مجدداً أو افتح أحدث إصدار على GitHub.';
         window.location.assign(url.href);
       } catch (error) {
-        status.textContent = 'تعذّر جلب برنامج التثبيت. حاول مجدداً أو افتح أحدث إصدار على GitHub واختر ملف .exe من Assets.';
+        status.textContent = document.documentElement.lang === 'en' ? 'Download unavailable. Try again or contact our team.' : 'تعذّر جلب برنامج التثبيت. حاول مجدداً أو افتح أحدث إصدار على GitHub واختر ملف .exe من Assets.';
       } finally {
         clearTimeout(timeout);
         button.removeAttribute('aria-busy');

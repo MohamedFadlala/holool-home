@@ -1,36 +1,6 @@
 (function () {
   'use strict';
 
-  var demo = document.getElementById('erpDemo');
-  if (demo) {
-    demo.muted = false;
-    demo.play().catch(function (error) {
-      if (error.name !== 'NotAllowedError') return;
-      demo.muted = true;
-      demo.play().catch(function () {
-        // The native controls remain available if autoplay is disabled entirely.
-      });
-    });
-  }
-
-  var header = document.getElementById('siteHeader');
-  var nav = document.getElementById('siteNav');
-  var toggle = document.getElementById('navToggle');
-  function setHeaderOffset() {
-    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
-  }
-  setHeaderOffset();
-  window.addEventListener('resize', setHeaderOffset, { passive: true });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeaderOffset);
-  window.addEventListener('scroll', function () {
-    header.classList.toggle('scrolled', window.scrollY > 8);
-  }, { passive: true });
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    toggle.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-
   var button = document.getElementById('downloadErp');
   var status = document.getElementById('downloadStatus');
   
@@ -38,7 +8,7 @@
     event.preventDefault();
     if (button.getAttribute('aria-busy') === 'true') return;
     button.setAttribute('aria-busy', 'true');
-    status.textContent = 'Finding the latest Windows installer…';
+    status.textContent = document.documentElement.lang === 'en' ? 'Finding the latest Windows installer…' : 'جارٍ البحث عن أحدث إصدار…';
     var controller = new AbortController();
     var timeout = setTimeout(function () { controller.abort(); }, 15000);
     try {
@@ -58,10 +28,10 @@
       if (url.origin !== 'https://github.com' || !url.pathname.startsWith('/MohamedFadlala/erp-releases/releases/download/') || !url.pathname.toLowerCase().endsWith('.exe')) {
         throw new Error('Invalid installer URL');
       }
-      status.textContent = 'Downloading ' + release.tag_name + '. If the download does not start, try again.';
+      status.textContent = document.documentElement.lang === 'en' ? 'Downloading ' + release.tag_name + '. If the download does not start, try again.' : 'جارٍ تنزيل الإصدار ' + release.tag_name + '…';
       window.location.assign(url.href);
     } catch (error) {
-      status.textContent = 'Could not retrieve the installer. Please try again shortly.';
+      status.textContent = document.documentElement.lang === 'en' ? 'Could not retrieve the installer. Please try again shortly.' : 'تعذّر التنزيل. حاول مجدداً أو تواصل معنا.';
     } finally {
       clearTimeout(timeout);
       

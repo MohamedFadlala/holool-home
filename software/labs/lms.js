@@ -1,24 +1,6 @@
 (function () {
   'use strict';
 
-  var header = document.getElementById('siteHeader');
-  var nav = document.getElementById('siteNav');
-  var toggle = document.getElementById('navToggle');
-  function setHeaderOffset() {
-    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
-  }
-  setHeaderOffset();
-  window.addEventListener('resize', setHeaderOffset, { passive: true });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeaderOffset);
-  window.addEventListener('scroll', function () {
-    header.classList.toggle('scrolled', window.scrollY > 8);
-  }, { passive: true });
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    toggle.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-
   var primaryButton = document.getElementById('downloadLms');
   var downloadButtons = [primaryButton].concat(Array.from(document.querySelectorAll('[data-download-lms]')));
   var status = document.getElementById('downloadStatus');
@@ -32,7 +14,7 @@
       button.disabled = true;
       button.setAttribute('aria-busy', 'true');
     });
-    status.textContent = 'جارٍ البحث عن أحدث إصدار رسمي…';
+    status.textContent = document.documentElement.lang === 'en' ? 'Finding the latest installer…' : 'جارٍ البحث عن أحدث إصدار رسمي…';
     var controller = new AbortController();
     var timeout = setTimeout(function () { controller.abort(); }, 15000);
     try {
@@ -51,10 +33,10 @@
       if (url.origin !== 'https://github.com' || !url.pathname.startsWith('/MohamedFadlala/lms-releases/releases/download/') || !url.pathname.toLowerCase().endsWith('.exe')) {
         throw new Error('Invalid installer URL');
       }
-      status.textContent = 'جارٍ تنزيل ' + installer.name + ' من الإصدار ' + release.tag_name + '…';
+      status.textContent = document.documentElement.lang === 'en' ? 'Downloading ' + release.tag_name + '…' : 'جارٍ تنزيل ' + installer.name + ' من الإصدار ' + release.tag_name + '…';
       window.location.assign(url.href);
     } catch (error) {
-      status.textContent = 'تعذّر بدء التنزيل المباشر. افتح رابط أحدث إصدار على GitHub أو تواصل معنا للمساعدة.';
+      status.textContent = document.documentElement.lang === 'en' ? 'Download unavailable. Try again or contact our team.' : 'تعذّر بدء التنزيل المباشر. افتح رابط أحدث إصدار على GitHub أو تواصل معنا للمساعدة.';
     } finally {
       clearTimeout(timeout);
       downloadButtons.forEach(function (button) {
