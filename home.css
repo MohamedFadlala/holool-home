@@ -271,3 +271,72 @@ dialog .art img{pointer-events:none}
  #siteHeader .brand img{width:32px;height:32px}
  #language{padding:6px 8px}
 }
+
+/* Homepage: expressive hero and clearer product discovery. */
+body[data-page=home]{background:#f4f7fb}
+body[data-page=home] #siteHeader{background:#f4f7fbf2}
+body[data-page=home].marketing .hero{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(28px,4vw,64px);margin-top:20px;padding:clamp(30px,5vw,74px);border-radius:32px;background:radial-gradient(circle at 80% 5%,#2a669775,transparent 38%),radial-gradient(circle at 8% 95%,#075b7f66,transparent 38%),#0b2140;color:white;overflow:hidden;min-height:570px}
+body[data-page=home].marketing .hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:radial-gradient(#9fd9ff 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent 30%,black)}
+body[data-page=home] .hero h1{font-size:clamp(42px,4.9vw,72px);line-height:1.15;letter-spacing:-.035em;margin:22px 0}
+body[data-page=home] .hero em{color:#80e6c9}
+body[data-page=home] .hero p{color:#c8d9ed;font-size:clamp(16px,1.6vw,19px);line-height:1.8}
+body[data-page=home] .hero .overline{display:inline-flex;align-items:center;max-width:100%;padding:7px 13px;border-radius:100px;background:#ffffff18;border:1px solid #ffffff30;color:#e5f6ff;font-size:13px}
+body[data-page=home] .hero .overline::before{background:#80e6c9;box-shadow:0 0 0 4px #80e6c92a}
+body[data-page=home] .hero .actions{gap:14px;margin-top:28px}
+body[data-page=home] .hero .actions .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;background:#84e3bf;color:#092c2b;border-radius:12px;box-shadow:0 10px 26px #071d2550;transition:transform .2s,background .2s}
+body[data-page=home] .hero .actions .btn:hover{background:#a7f4d4;transform:translateY(-2px)}
+body[data-page=home] .hero .actions .more{min-height:50px;display:inline-flex;align-items:center;color:#f1f8ff;border:1px solid #ffffff66;border-radius:12px;padding:10px 18px}
+body[data-page=home] .hero .actions .more:hover{background:#ffffff16;text-decoration:none}
+.hero-highlights{display:flex;flex-wrap:wrap;gap:9px;margin-top:34px}
+.hero-highlights>span{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;color:#dceaf6;background:#ffffff12;border-radius:8px;font-size:12px;font-weight:650}
+.hero-highlights>span::before{content:"✓";color:#80e6c9;font-size:16px}
+body[data-page=home] .register{position:relative;border:1px solid #a2cbeb55;background:linear-gradient(155deg,#11385c,#07182f);border-radius:24px;padding:0 13px 13px;box-shadow:0 32px 55px #0007,0 0 0 8px #ffffff10;transform:rotate(-1.5deg);transition:transform .35s ease}
+body[data-page=home] .register:hover{transform:rotate(0)}
+body[data-page=home] .register-top{padding:18px 14px}
+body[data-page=home] .register-top strong{letter-spacing:.04em}
+body[data-page=home] .screen{box-shadow:inset 0 0 0 1px #d8e5f0;background:#fcfdff;color:var(--ink)}
+body[data-page=home] .clients{margin-top:20px;background:white;border:1px solid var(--line);border-radius:18px;padding:18px 24px;gap:12px;box-shadow:0 8px 26px #102e5a0a}
+body[data-page=home] .clients b{color:var(--ink);font-size:13px}
+body[data-page=home] .watch{padding:16px 0 0}
+body[data-page=home] #services{padding-top:64px}
+.section-intro{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.section-intro h2{margin:8px 0 0}
+.section-intro p{max-width:38ch;margin:0 0 4px;font-size:15px}
+.section-kicker{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#21609e;font-weight:800}
+body[data-page=home] #services .filters{margin:26px 0;gap:8px}
+body[data-page=home] #services .filters button{min-height:44px;border-radius:10px;transition:background .2s,color .2s,border-color .2s}
+body[data-page=home] #services .filters button:hover{border-color:var(--blue);background:#e7f0ff}
+body[data-page=home] #services .filters button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+body[data-page=home] .system{position:relative;overflow:hidden;border-radius:20px;padding:27px;box-shadow:0 8px 25px #102e5a0b;transition:transform .2s,box-shadow .2s,border-color .2s}
+body[data-page=home] .system::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,#1e54c5,#50cdb0)}
+body[data-page=home] .system:hover{transform:translateY(-4px);box-shadow:0 18px 32px #102e5a1c}
+body[data-page=home] .system .sector{width:46px;height:46px;padding:9px;border-radius:12px;background:#eaf2ff;color:var(--blue)}
+body[data-page=home] .system h3{margin-top:18px}
+body[data-page=home] .system p{line-height:1.7}
+body[data-page=home] .system .product-info{font-weight:750}
+@media(max-width:940px){
+ body[data-page=home].marketing .hero{grid-template-columns:1fr;min-height:auto;gap:35px;padding:clamp(26px,5vw,54px)}
+ body[data-page=home] .register{max-width:620px;width:100%;justify-self:center;transform:none}
+ body[data-page=home] .register:hover{transform:none}
+ body[data-page=home] .clients{justify-content:center}
+}
+@media(max-width:600px){
+ body[data-page=home] #siteHeader{background:#f4f7fbf2}
+ body[data-page=home].marketing .hero{margin-top:12px;padding:26px 20px 22px;border-radius:22px;gap:28px}
+ body[data-page=home] .hero h1{font-size:clamp(32px,9vw,46px);line-height:1.2;letter-spacing:-.02em}
+ body[data-page=home] .hero p{font-size:15px}
+ body[data-page=home] .hero .actions{gap:9px}
+ body[data-page=home] .hero .actions .btn,body[data-page=home] .hero .actions .more{font-size:14px;min-height:48px;padding:10px 14px}
+ .hero-highlights{margin-top:20px;gap:6px}
+ .hero-highlights>span{font-size:11px;padding:4px 8px}
+ body[data-page=home] .register{box-shadow:0 18px 30px #0005}
+ body[data-page=home] .clients{margin-top:12px;padding:15px 12px}
+ body[data-page=home] .clients img{width:19%;height:38px}
+ body[data-page=home] #services{padding-top:40px}
+ .section-intro{display:block}
+ .section-intro p{margin-top:10px;font-size:14px}
+ body[data-page=home] #services .filters{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;scrollbar-width:thin}
+ body[data-page=home] #services .filters button{flex:none;scroll-snap-align:start;white-space:nowrap}
+ body[data-page=home] .system{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){body[data-page=home] .register,body[data-page=home] .system,body[data-page=home] .hero .actions .btn{transition:none}}
