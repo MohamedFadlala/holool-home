@@ -27,13 +27,58 @@
     window.clarity('event',[name,page,source,lang()].join('_'));
   }
   const menu = $('#navToggle'), nav = $('#siteNav'), quick = $('.quick');
+  const menuLabel = document.createElement('span');
+  menuLabel.className = 'menu-label';
+  menuLabel.textContent = tr('القائمة', 'Menu');
+  menu.append(menuLabel);
+
+  const homeLink = document.createElement('a');
+  homeLink.href = new URL(englishPage ? 'en/index.html' : 'index.html', baseURL).href;
+  homeLink.className = 'mobile-nav-home';
+  homeLink.textContent = tr('الرئيسية', 'Home');
+  nav.prepend(homeLink);
+
+  const mobileProducts = document.createElement('div');
+  mobileProducts.className = 'mobile-nav-products';
+  const productsTitle = document.createElement('p');
+  productsTitle.textContent = tr('أنظمة حسب النشاط', 'Systems by business');
+  mobileProducts.append(productsTitle);
+  quick.querySelectorAll('a').forEach(link => {
+    if (link.href === nav.querySelector('a[href]').href) return;
+    const shortcut = link.cloneNode(true);
+    shortcut.href = link.href;
+    mobileProducts.append(shortcut);
+  });
+  quick.after(mobileProducts);
+
+  const contactLink = document.createElement('a');
+  contactLink.className = 'mobile-nav-contact';
+  contactLink.href = '#contact';
+  contactLink.textContent = tr('تواصل معنا', 'Contact us');
+  nav.append(contactLink);
+
+  const pagePath = path => path.replace(/index\.html$/, '');
+  nav.querySelectorAll('a').forEach(link => {
+    if (pagePath(new URL(link.href).pathname) === pagePath(location.pathname) && !link.href.includes('#'))
+      link.setAttribute('aria-current', 'page');
+  });
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'nav-backdrop';
+  backdrop.hidden = true;
+  document.body.append(backdrop);
+  backdrop.addEventListener('click', () => toggle(false));
   function toggle(open) {
     nav.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    menu.classList.toggle('open', open);
+    menuLabel.textContent = open ? tr('إغلاق', 'Close') : tr('القائمة', 'Menu');
     menu.setAttribute('aria-expanded', String(open));
     if (open) nav.querySelector('a').focus();
     else quick.open = false;
   }
   menu.onclick = () => toggle(!nav.classList.contains('open'));
+  window.addEventListener('resize', () => { if (innerWidth > 940) toggle(false); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (quick.open) {quick.open = false; quick.querySelector('summary').focus();}
